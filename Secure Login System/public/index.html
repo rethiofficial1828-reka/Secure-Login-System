@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Login System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Secure Login System</h1>
+      <p class="subtitle">bcrypt hashing · Joi validation · Parameterized SQL · Sessions · TOTP 2FA</p>
+    </header>
+
+    <div id="statusBanner" class="banner hidden" role="alert"></div>
+
+    <!-- Auth View (Login & Register Tabs) -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="loginTab" class="tab active" type="button">Login</button>
+        <button id="registerTab" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>
+          Email
+          <input id="loginEmail" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn primary">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>
+          Username (3–30 letters/numbers)
+          <input id="regUsername" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Email
+          <input id="regEmail" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Password (8+ chars, upper, lower, digit, symbol)
+          <input id="regPassword" type="password" autocomplete="new-password" required />
+        </label>
+        <button type="submit" class="btn primary">Create Account</button>
+      </form>
+
+      <form id="twoFactorForm" class="form hidden">
+        <p class="hint">Enter the 6-digit code from your authenticator app.</p>
+        <label>
+          2FA Code
+          <input id="loginTotpCode" type="text" inputmode="numeric" maxlength="6" required />
+        </label>
+        <button type="submit" class="btn primary">Verify 2FA Code</button>
+      </form>
+    </section>
+
+    <!-- Protected Dashboard View -->
+    <section id="dashboardSection" class="card hidden">
+      <div class="dashboard-header">
+        <div>
+          <h2>Welcome, <span id="dashUsername"></span></h2>
+          <p class="muted" id="dashEmail"></p>
+        </div>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </div>
+
+      <div class="security-box">
+        <h3>Two-Factor Authentication (TOTP 2FA)</h3>
+        <p>Status: <strong id="twoFactorStatus">Disabled</strong></p>
+        <div class="actions">
+          <button id="setup2faBtn" class="btn secondary" type="button">Set Up 2FA</button>
+          <button id="disable2faBtn" class="btn danger hidden" type="button">Disable 2FA</button>
+        </div>
+
+        <div id="twoFactorSetupBox" class="setup-box hidden">
+          <p class="hint">Add this Base32 secret to Google Authenticator / Authy, then confirm below:</p>
+          <code id="totpSecretDisplay" class="secret-code"></code>
+          <form id="enable2faForm" class="form inline-form">
+            <input id="enableTotpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" required />
+            <button type="submit" class="btn primary">Confirm &amp; Enable 2FA</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
